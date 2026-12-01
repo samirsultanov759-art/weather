@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Turli shaharlar uchun jonli ob-havo ma'lumotlari, soatlik va 7 kunlik prognoz portali." />
+    <meta property="og:title" content="ObHavo.uz — Shaharlar Ob-havosi" />
+    <meta property="og:description" content="Turli shaharlar uchun jonli ob-havo ma'lumotlari, soatlik va 7 kunlik prognoz portali." />
+    <meta property="og:type" content="website" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Outfit:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="style.css" />
+    <title>ObHavo.uz — Shaharlar Ob-havosi</title>
+  </head>
+  <body>
+    <svg class="svg-defs" aria-hidden="true">
+      <defs>
+        <symbol id="ico-sun" viewBox="0 0 64 64">
+          <circle cx="32" cy="32" r="14" fill="#F59E0B" />
+          <g stroke="#F59E0B" stroke-width="4" stroke-linecap="round">
+            <line x1="32" y1="6" x2="32" y2="12" /><line x1="32" y1="52" x2="32" y2="58" />
+            <line x1="6" y1="32" x2="12" y2="32" /><line x1="52" y1="32" x2="58" y2="32" />
+            <line x1="13.6" y1="13.6" x2="17.9" y2="17.9" /><line x1="46.1" y1="46.1" x2="50.4" y2="50.4" />
+            <line x1="50.4" y1="13.6" x2="46.1" y2="17.9" /><line x1="17.9" y1="46.1" x2="13.6" y2="50.4" />
+          </g>
+        </symbol>
+        <symbol id="ico-partly" viewBox="0 0 64 64">
+          <circle cx="24" cy="24" r="11" fill="#F59E0B" />
+          <path d="M22 48h24a10 10 0 0 0 1-19.9A13 13 0 0 0 21.5 26 9.5 9.5 0 0 0 22 48Z" fill="#CBD5E1" stroke="#94A3B8" stroke-width="2" />
+        </symbol>
+        <symbol id="ico-cloud" viewBox="0 0 64 64">
+          <path d="M18 46h28a11 11 0 0 0 1.5-21.9A14.5 14.5 0 0 0 19.5 21 11 11 0 0 0 18 46Z" fill="#94A3B8" />
+          <path d="M15 48h30a9 9 0 0 0 1-17.9A12 12 0 0 0 22.5 27 9 9 0 0 0 15 48Z" fill="#E2E8F0" stroke="#94A3B8" stroke-width="2" />
+        </symbol>
+        <symbol id="ico-rain" viewBox="0 0 64 64">
+          <path d="M16 39h30a10 10 0 0 0 1.2-19.9A13 13 0 0 0 22 17 10 10 0 0 0 16 39Z" fill="#94A3B8" />
+          <g stroke="#0284C7" stroke-width="3.5" stroke-linecap="round">
+            <line x1="22" y1="45" x2="19" y2="54" /><line x1="33" y1="45" x2="30" y2="54" /><line x1="44" y1="45" x2="41" y2="54" />
+          </g>
+        </symbol>
+        <symbol id="ico-storm" viewBox="0 0 64 64">
+          <path d="M16 38h30a10 10 0 0 0 1.2-19.9A13 13 0 0 0 22 16 10 10 0 0 0 16 38Z" fill="#64748B" />
+          <polygon points="34,39 25,51 32,51 29,60 41,47 34,47" fill="#F59E0B" />
+        </symbol>
+        <symbol id="ico-snow" viewBox="0 0 64 64">
+          <path d="M16 38h30a10 10 0 0 0 1.2-19.9A13 13 0 0 0 22 16 10 10 0 0 0 16 38Z" fill="#CBD5E1" />
+          <g fill="#38BDF8">
+            <circle cx="22" cy="48" r="3" /><circle cx="33" cy="52" r="3" /><circle cx="44" cy="48" r="3" />
+          </g>
+        </symbol>
+        <symbol id="ico-fog" viewBox="0 0 64 64">
+          <g stroke="#94A3B8" stroke-width="4" stroke-linecap="round">
+            <line x1="12" y1="24" x2="52" y2="24" /><line x1="16" y1="34" x2="48" y2="34" /><line x1="10" y1="44" x2="54" y2="44" />
+          </g>
+        </symbol>
+      </defs>
+    </svg>
+
+    <header class="topbar">
+      <div class="container topbar-inner">
+        <a href="#bugun" class="brand">ObHavo.uz</a>
+        <nav class="topnav" aria-label="Asosiy bo'limlar">
+          <a href="#bugun">Bugun</a>
+          <a href="#soatlik">Soatlik</a>
+          <a href="#kunlik">7 Kunlik</a>
+          <a href="#shaharlar">Shaharlar</a>
+        </nav>
+        <button id="unit-btn" type="button" class="unit-btn" aria-label="Harorat birligini almashtirish">°F ga o‘tish</button>
+      </div>
+    </header>
+
+    <main class="container main-wrap">
+      <section class="search-section" aria-label="Shahar qidirish">
+        <form id="search-form" class="search-form" novalidate>
+          <label for="city-input" class="sr-only">Shahar nomi</label>
+          <input id="city-input" type="search" placeholder="Shahar nomini kiriting..." autocomplete="off" />
+          <button type="submit" class="search-btn">Qidirish</button>
+        </form>
+        <div class="quick-bar" role="group" aria-label="Tezkor shaharlar">
+          <button type="button" class="quick-btn active" data-city="Namangan">Namangan</button>
+          <button type="button" class="quick-btn" data-city="Samarqand">Samarqand</button>
+          <button type="button" class="quick-btn" data-city="Buxoro">Buxoro</button>
+          <button type="button" class="quick-btn" data-city="Andijon">Andijon</button>
+          <button type="button" class="quick-btn" data-city="London">London</button>
+          <button type="button" class="quick-btn" data-city="Dubay">Dubay</button>
+          <button type="button" class="quick-btn" data-city="Tokio">Tokio</button>
+          <button type="button" class="quick-btn" data-city="Parij">Parij</button>
+        </div>
+        <p id="status-msg" class="status-msg" aria-live="polite"></p>
+      </section>
+
+      <section id="bugun" class="hero-card sky-clear" aria-label="Joriy ob-havo">
+        <div class="hero-top">
+          <div>
+            <h1 id="city-title" class="city-title">Namangan</h1>
+            <p id="city-meta" class="city-meta">O'zbekiston · Yuklanmoqda...</p>
+          </div>
+          <div class="hero-temp-wrap">
+            <div id="hero-icon" class="hero-icon"></div>
+            <div>
+              <div id="main-temp" class="main-temp">--°C</div>
+              <div id="main-cond" class="main-cond">—</div>
+            </div>
+          </div>
+        </div>
+        <p id="main-range" class="main-range">His qilinishi --° · Min --° / Max --°</p>
+        <div class="metrics-strip">
+          <div class="metric-cell"><span class="m-label">Namlik</span><strong id="m-hum" class="m-val">--%</strong></div>
+          <div class="metric-cell"><span class="m-label">Shamol</span><strong id="m-wind" class="m-val">-- km/s</strong></div>
+          <div class="metric-cell"><span class="m-label">Bosim</span><strong id="m-pres" class="m-val">-- gPa</strong></div>
+          <div class="metric-cell"><span class="m-label">Yog‘ingarchilik</span><strong id="m-rain" class="m-val">--%</strong></div>
+        </div>
+      </section>
+
+      <section id="soatlik" class="panel" aria-labelledby="soatlik-title">
+        <div class="panel-head">
+          <h2 id="soatlik-title">Soatlik prognoz</h2>
+          <span class="panel-sub">Yaqin 24 soat · 3 soatlik oraliq</span>
+        </div>
+        <ul id="hourly-list" class="hourly-list"></ul>
+      </section>
+
+      <div class="lower-grid">
+        <section id="kunlik" class="panel" aria-labelledby="kunlik-title">
+          <div class="panel-head">
+            <h2 id="kunlik-title">7 kunlik prognoz</h2>
+            <span class="panel-sub">Kunlik minimal va maksimal harorat</span>
+          </div>
+          <ul id="daily-list" class="daily-list"></ul>
+        </section>
+
+        <section id="shaharlar" class="cities-section" aria-labelledby="shaharlar-title">
+          <div class="panel-head">
+            <h2 id="shaharlar-title">Turli shaharlar ob-havosi</h2>
+            <span class="panel-sub">Batafsil ko‘rish uchun shaharni tanlang</span>
+          </div>
+          <div id="city-grid" class="city-grid"></div>
+        </section>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <div class="container footer-inner">
+        <span>ObHavo.uz · Open-Meteo jonli meteorologik ma'lumotlari</span>
+      </div>
+    </footer>
+
+    <script type="module" src="script.js"></script>
+</body>
+</html>
